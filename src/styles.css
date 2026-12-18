@@ -103,6 +103,11 @@
   }
 }
 
+/* Un lien vers une page voisine : souligné d'une vague, rouge au survol */
+@utility lien-voisin {
+  @apply underline decoration-wavy underline-offset-4 hover:text-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre focus-visible:outline-dashed;
+}
+
 /* Un champ de saisie : tracé à la main lui aussi */
 @utility saisie {
   @apply trait block w-full bg-transparent px-3 py-2 placeholder:text-mine focus:outline-2 focus:outline-offset-2 focus:outline-encre focus:outline-dashed;

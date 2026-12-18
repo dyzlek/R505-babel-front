@@ -32,6 +32,59 @@
       }}</pre>
     </div>
     <p class="mt-3 text-mine dark:text-gomme">Bibliothèque {{ page.value().bibliotheque }}</p>
+
+    @if (voisines(); as v) {
+      <!-- Des liens et pas des boutons : on peut les ouvrir dans un onglet, et le SSR les contient.
+           Au bord de la bibliothèque (ERR_LIBRARY_LIMIT), le lien est remplacé par un texte grisé. -->
+      <nav aria-label="Pages voisines" class="mt-6">
+        <div class="flex items-center justify-between gap-4 font-display text-2xl font-bold">
+          @if (v.page.precedente; as precedente) {
+            <a [routerLink]="['/pages', precedente]" rel="prev" class="lien-voisin"
+              >← Page précédente</a
+            >
+          } @else {
+            <span class="text-gomme dark:text-mine">← Première page</span>
+          }
+          @if (v.page.suivante; as suivante) {
+            <a [routerLink]="['/pages', suivante]" rel="next" class="lien-voisin"
+              >Page suivante →</a
+            >
+          } @else {
+            <span class="text-gomme dark:text-mine">Dernière page →</span>
+          }
+        </div>
+
+        <ul class="mt-4 flex flex-wrap justify-center gap-x-8 gap-y-2 text-lg">
+          @for (n of niveaux; track n.niveau) {
+            <li class="flex items-center gap-2">
+              @if (v[n.niveau].precedente; as precedente) {
+                <a
+                  [routerLink]="['/pages', precedente]"
+                  class="lien-voisin px-1"
+                  [attr.aria-label]="n.precedent"
+                  [title]="n.precedent"
+                  >‹</a
+                >
+              } @else {
+                <span class="px-1 text-gomme dark:text-mine" aria-hidden="true">‹</span>
+              }
+              <span>{{ n.nom }}</span>
+              @if (v[n.niveau].suivante; as suivante) {
+                <a
+                  [routerLink]="['/pages', suivante]"
+                  class="lien-voisin px-1"
+                  [attr.aria-label]="n.suivant"
+                  [title]="n.suivant"
+                  >›</a
+                >
+              } @else {
+                <span class="px-1 text-gomme dark:text-mine" aria-hidden="true">›</span>
+              }
+            </li>
+          }
+        </ul>
+      </nav>
+    }
   } @else if (page.isLoading()) {
     <!-- Pendant le chargement : des lignes fantômes à la place du texte -->
     <div class="trait mt-6 animate-pulse space-y-3 p-6" aria-hidden="true">
