@@ -1,0 +1,11 @@
+# Mêmes fins de ligne pour tout le monde : LF dans le dépôt ET dans les dossiers de travail,
+# même sous Windows (où core.autocrlf mettrait du CRLF). Prettier attend LF.
+* text=auto eol=lf
+
+# Fichiers binaires : jamais touchés
+*.ico binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff binary
+*.woff2 binary

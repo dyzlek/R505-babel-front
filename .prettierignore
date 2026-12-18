@@ -1,0 +1,5 @@
+# Prettier lit déjà le .gitignore (node_modules, dist, .angular...).
+# En plus : le fichier de verrouillage de npm, que npm écrit lui-même.
+package-lock.json
+# Dossier local de l'outillage de l'éditeur, jamais commité
+.claude/

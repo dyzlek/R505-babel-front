@@ -39,7 +39,10 @@ npm start            # http://localhost:4200, recompile à chaque enregistrement
 ```bash
 npm test -- --watch=false   # Vitest, une seule passe
 npm run build               # compilation de production, avec SSR (dist/babel)
+npm run format:check        # le code est-il formaté ? (npm run format corrige)
 ```
+
+La CI lance les trois à chaque pull request. Les fins de ligne sont en LF partout, même sous Windows (`.gitattributes`).
 
 ## Direction artistique
 
