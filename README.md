@@ -54,6 +54,16 @@ Un cahier quadrillé dessiné aux crayons de couleur, avec un trait qui « bouil
 
 Les polices (Caveat, Patrick Hand, licence OFL) viennent de paquets npm et sont servies par le site lui-même : aucune requête vers un site tiers. Si le système demande moins d'animations (`prefers-reduced-motion`), plus rien ne bouge.
 
+## Types du contrat d'API
+
+Le front suit le contrat commun v1.1.0, copié dans `docs/contrat/openapi.yaml`. Les types TypeScript en sont générés dans `src/app/http/contrat.ts` (à ne jamais modifier à la main) :
+
+```bash
+npm run contrat     # à relancer quand le contrat change, puis committer contrat.ts
+```
+
+Le générateur (openapi-typescript, version épinglée) passe par `npx` : il demande TypeScript 5 alors que le projet est en TypeScript 6, et le fichier généré étant commité, ni l'installation ni le build n'en ont besoin. Les noms courts (`PageLue`, `ReponseErreur`…) sont dans `src/app/http/schemas.ts`.
+
 ## Organisation du travail
 
 - Une **issue** par chose à faire, une **branche** par issue (`feat/…`, `fix/…`, `docs/…`), fusionnée dans `main` par une **pull request** qui ferme l'issue (`Closes #n`).
