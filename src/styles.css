@@ -1,23 +1,59 @@
 @import 'tailwindcss';
 
-/* Le thème de la bibliothèque. Chaque variable déclarée ici fabrique ses utilitaires :
-   --color-encre donne bg-encre, text-encre, border-encre, outline-encre...
-   Changer une valeur ici change tout le site. */
+/* Direction artistique : un carnet de croquis. Papier blanc et trait de crayon le jour,
+   page noire et craie la nuit. Une seule couleur vive, l'encre rouge, et seulement pour attirer l'œil.
+   Chaque variable déclarée ici fabrique ses utilitaires : --color-graphite donne
+   bg-graphite, text-graphite, border-graphite... Changer une valeur ici change tout le site. */
 @theme {
-  /* Les titres et le texte des pages : une police à empattements, comme un vieux livre */
-  --font-display: Georgia, 'Times New Roman', serif;
-  /* Le texte d'une page de Babel : chaque caractère a la même largeur */
-  --font-page: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  /* Les polices viennent de paquets npm (voir angular.json), pas d'un site tiers */
+  --font-display: 'Caveat', 'Segoe Print', cursive; /* les titres, écrits à la main */
+  --font-sans: 'Patrick Hand', 'Segoe Print', ui-sans-serif, sans-serif; /* tout le reste */
+  --font-page:
+    ui-monospace, 'Cascadia Mono', Consolas, monospace; /* le texte d'une page de Babel */
 
-  /* OKLCH : clarté, intensité, teinte. On fonce ou on éclaircit en ne touchant qu'au premier nombre. */
-  --color-parchemin: oklch(0.97 0.015 85);
-  --color-encre: oklch(0.25 0.03 60);
-  --color-sepia: oklch(0.52 0.11 55);
-  --color-dorure: oklch(0.8 0.13 85);
+  /* OKLCH : clarté, intensité, teinte. Les gris ont une intensité nulle : du vrai graphite. */
+  --color-papier: oklch(0.985 0.004 95);
+  --color-graphite: oklch(0.22 0 0);
+  --color-mine: oklch(0.5 0 0);
+  --color-gomme: oklch(0.86 0 0);
+  --color-nuit: oklch(0.14 0 0);
+  --color-craie: oklch(0.94 0 0);
+  --color-encre: oklch(0.55 0.17 25);
 }
 
-/* Un utilitaire maison pour les champs de saisie : ce sont des balises natives,
-   toutes habillées pareil, pas besoin d'un composant. */
+/* Un contour tracé à la main : les quatre angles n'ont pas le même arrondi */
+@utility trait {
+  border-width: 2px;
+  border-color: currentColor;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+/* Une ligne de crayon qui ondule, sous l'élément (barre du haut) ou au-dessus (pied de page).
+   Le dessin est un masque : la ligne prend la couleur du texte, en clair comme en sombre. */
+@utility ligne-crayon {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -3px;
+    height: 6px;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 6' preserveAspectRatio='none'><path d='M0 3 Q 10 1 20 3 T 40 3.2 T 60 3.6 T 80 2.6 T 100 3 T 120 3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/></svg>")
+      repeat-x;
+    mask-size: 120px 6px;
+    opacity: 0.8;
+  }
+}
+@utility ligne-crayon-haut {
+  @apply ligne-crayon;
+  &::after {
+    top: -3px;
+    bottom: auto;
+  }
+}
+
+/* Un champ de saisie : tracé à la main lui aussi */
 @utility saisie {
-  @apply block w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm shadow-xs placeholder:text-stone-400 focus:border-sepia focus:outline-2 focus:outline-sepia/30 dark:border-stone-700 dark:bg-stone-900;
+  @apply trait block w-full bg-transparent px-3 py-2 placeholder:text-mine focus:outline-2 focus:outline-offset-2 focus:outline-encre focus:outline-dashed;
 }
