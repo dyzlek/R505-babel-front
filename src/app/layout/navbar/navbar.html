@@ -10,15 +10,19 @@
       Babel
     </a>
 
-    <!-- Les liens vers la lecture, la recherche et le compte arriveront avec leurs issues -->
+    <!-- Les liens vers la recherche et le compte arriveront avec leurs issues -->
     <a
       routerLink="/"
-      routerLinkActive="vague decoration-encre decoration-2"
+      routerLinkActive="trait-actif"
       [routerLinkActiveOptions]="{ exact: true }"
       ariaCurrentWhenActive="page"
       class="text-lg hover:vague"
     >
       Accueil
     </a>
+    <app-bouton-hasard
+      libelle="Au hasard"
+      classe="cursor-pointer text-lg hover:vague disabled:cursor-wait disabled:opacity-60"
+    />
   </nav>
 </header>
