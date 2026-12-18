@@ -16,5 +16,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Le code doit être formaté (npm run format pour corriger en local)
+      - run: npm run format:check
       - run: npx ng test --watch=false
       - run: npx ng build
