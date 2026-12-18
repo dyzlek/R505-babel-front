@@ -1,0 +1,24 @@
+<header class="ligne-crayon">
+  <nav
+    class="mx-auto flex max-w-5xl flex-wrap items-baseline gap-x-6 gap-y-2 px-4 py-3 sm:px-6"
+    aria-label="Navigation principale"
+  >
+    <a
+      routerLink="/"
+      class="bouillon-plume rounded font-display text-4xl font-bold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-encre focus-visible:outline-dashed"
+    >
+      Babel
+    </a>
+
+    <!-- Les liens vers la lecture, la recherche et le compte arriveront avec leurs issues -->
+    <a
+      routerLink="/"
+      routerLinkActive="underline decoration-encre decoration-wavy decoration-2 underline-offset-4"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      class="text-lg hover:underline hover:decoration-wavy hover:underline-offset-4"
+    >
+      Accueil
+    </a>
+  </nav>
+</header>

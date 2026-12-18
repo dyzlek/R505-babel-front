@@ -1,3 +1,151 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* Direction artistique : un cahier quadrillé, dessiné aux crayons de couleur.
+   Le trait reste en graphite ; la couleur sert à remplir (hachures) et à attirer l'œil.
+   Chaque variable déclarée ici fabrique ses utilitaires : --color-graphite donne
+   bg-graphite, text-graphite, border-graphite... Changer une valeur ici change tout le site. */
+@theme {
+  /* Les polices viennent de paquets npm (voir angular.json), pas d'un site tiers */
+  --font-display: 'Caveat', 'Segoe Print', cursive; /* les titres, écrits à la main */
+  --font-sans: 'Patrick Hand', 'Segoe Print', ui-sans-serif, sans-serif; /* tout le reste */
+  --font-page:
+    ui-monospace, 'Cascadia Mono', Consolas, monospace; /* le texte d'une page de Babel */
+
+  /* OKLCH : clarté, intensité, teinte. Les gris ont une intensité nulle : du vrai graphite. */
+  --color-papier: oklch(0.985 0.004 95);
+  --color-graphite: oklch(0.22 0 0);
+  --color-mine: oklch(0.5 0 0);
+  --color-gomme: oklch(0.86 0 0);
+  --color-nuit: oklch(0.14 0 0);
+  --color-craie: oklch(0.94 0 0);
+
+  /* La trousse de crayons de couleur : même clarté environ, seule la teinte change */
+  --color-crayon-rouge: oklch(0.64 0.19 25);
+  --color-crayon-orange: oklch(0.76 0.15 65);
+  --color-crayon-jaune: oklch(0.86 0.15 95);
+  --color-crayon-bleu: oklch(0.62 0.15 255);
+  --color-encre: var(--color-crayon-rouge); /* l'accent : lien actif, focus, 404 */
+}
+
+/* Le fond de cahier : deux séries de lignes fines, horizontales et verticales */
+@utility quadrillage {
+  --couleur-carreau: oklch(0.72 0.06 245 / 0.28);
+  background-image:
+    linear-gradient(var(--couleur-carreau) 1px, transparent 1px),
+    linear-gradient(90deg, var(--couleur-carreau) 1px, transparent 1px);
+  background-size: 24px 24px;
+  @variant dark {
+    --couleur-carreau: oklch(1 0 0 / 0.07);
+  }
+}
+
+/* Un remplissage aux crayons de couleur : des hachures en biais.
+   La couleur se choisit avec la variable --hachure (par défaut celle du texte). */
+@utility hachures {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--hachure, currentColor) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+/* Un contour tracé à la main : les quatre angles n'ont pas le même arrondi */
+@utility trait {
+  border-width: 2px;
+  border-color: currentColor;
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+
+/* Une ligne de crayon qui ondule, sous l'élément (barre du haut) ou au-dessus (pied de page).
+   Le dessin est un masque : la ligne prend la couleur du texte, en clair comme en sombre.
+   Animation : trois dessins de la même ligne, un peu différents (forme, épaisseur), qui se
+   succèdent sans fondu et en glissant d'un tiers de vague à chaque image. La ligne tremble
+   et avance, comme un trait redessiné à chaque image d'un dessin animé.
+   (Un filtre de déformation ne convient pas ici : sur 8 px de haut, il coupe des morceaux.) */
+@keyframes ligne-qui-bout {
+  0% {
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'><path d='M0 4 Q10 2 20 4 Q30 6 40 4.2 Q50 2.4 60 4 Q70 5.8 80 3.8 Q90 2 100 4 Q110 6 120 4' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/></svg>");
+    mask-position: 0 0;
+  }
+  33.33% {
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'><path d='M0 4.3 Q10 2.3 21 4.1 Q31 5.7 41 3.9 Q51 1.9 61 4.2 Q71 6.1 81 4 Q91 2.3 101 3.8 Q111 5.9 120 4.3' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'/></svg>");
+    mask-position: -13px 0;
+  }
+  66.66% {
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'><path d='M0 3.8 Q9 1.8 19 3.9 Q29 6.2 39 4 Q49 2.2 59 3.7 Q69 5.6 79 4.1 Q89 1.9 99 4.2 Q109 6 120 3.8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    mask-position: -27px 0;
+  }
+}
+@utility ligne-crayon {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -4px;
+    height: 8px;
+    background-color: currentColor;
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'><path d='M0 4 Q10 2 20 4 Q30 6 40 4.2 Q50 2.4 60 4 Q70 5.8 80 3.8 Q90 2 100 4 Q110 6 120 4' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/></svg>");
+    mask-repeat: repeat-x;
+    mask-size: 120px 8px;
+    opacity: 0.8;
+    animation: ligne-qui-bout 0.6s steps(1, end) infinite;
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+@utility ligne-crayon-haut {
+  @apply ligne-crayon;
+  &::after {
+    top: -4px;
+    bottom: auto;
+  }
+}
+
+/* Un champ de saisie : tracé à la main lui aussi */
+@utility saisie {
+  @apply trait block w-full bg-transparent px-3 py-2 placeholder:text-mine focus:outline-2 focus:outline-offset-2 focus:outline-encre focus:outline-dashed;
+}
+
+/* Le trait qui bouillonne : on change de filtre (app-filtres-crayon) à chaque tiers du cycle.
+   steps(1, end) : aucun fondu entre deux images, comme une animation dessinée à la main. */
+@keyframes bouillir {
+  0% {
+    filter: url(#crayon-1);
+  }
+  33.33% {
+    filter: url(#crayon-2);
+  }
+  66.66% {
+    filter: url(#crayon-3);
+  }
+}
+@keyframes bouillir-plume {
+  0% {
+    filter: url(#plume-1);
+  }
+  33.33% {
+    filter: url(#plume-2);
+  }
+  66.66% {
+    filter: url(#plume-3);
+  }
+}
+
+/* --decalage décale le départ, pour que deux dessins voisins ne tremblent pas en même temps.
+   Mouvement réduit demandé par le système : le trait reste tremblé, mais immobile. */
+@utility bouillon {
+  animation: bouillir 0.4s steps(1, end) var(--decalage, 0s) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    filter: url(#crayon-1);
+  }
+}
+@utility bouillon-plume {
+  animation: bouillir-plume 0.4s steps(1, end) var(--decalage, 0s) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    filter: url(#plume-1);
+  }
+}
