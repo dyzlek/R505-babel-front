@@ -9,7 +9,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:babel": "node dist/babel/server/server.mjs"
+    "serve:ssr:babel": "node dist/babel/server/server.mjs",
+    "contrat": "npx --yes openapi-typescript@7.13.0 docs/contrat/openapi.yaml -o src/app/http/contrat.ts && prettier --write src/app/http/contrat.ts"
   },
   "private": true,
   "packageManager": "npm@11.19.1",

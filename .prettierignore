@@ -3,3 +3,5 @@
 package-lock.json
 # Dossier local de l'outillage de l'éditeur, jamais commité
 .claude/
+# La copie du contrat commun doit rester identique à celle de l'enseignant
+docs/contrat/openapi.yaml
