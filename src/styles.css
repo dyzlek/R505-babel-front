@@ -112,6 +112,20 @@
   text-decoration-skip-ink: none;
 }
 
+/* Le lien de la page en cours, dans la barre du haut : le même trait dessiné à la main que
+   ligne-crayon, en rouge et à la taille d'un mot. La vague native du navigateur (decoration-wavy),
+   épaissie, donnait une suite de petites dents serrées sous le texte. */
+@utility trait-actif {
+  @apply ligne-crayon;
+  &::after {
+    bottom: -7px;
+    height: 7px;
+    mask-size: 60px 7px;
+    background-color: var(--color-encre);
+    opacity: 1;
+  }
+}
+
 /* Un lien vers une page voisine : souligné d'une vague, rouge au survol */
 @utility lien-voisin {
   @apply vague hover:text-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre focus-visible:outline-dashed;
