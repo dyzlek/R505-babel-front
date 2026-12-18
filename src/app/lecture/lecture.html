@@ -1,0 +1,74 @@
+<!-- w-fit : la colonne prend la largeur de la feuille (80 caractères), mx-auto la centre.
+     max-w-full : sur un téléphone, elle ne dépasse jamais l'écran. -->
+<div class="mx-auto w-fit max-w-full">
+  <a routerLink="/" class="text-lg underline decoration-wavy underline-offset-4 hover:text-encre"
+    >← Accueil</a
+  >
+
+  <header class="mt-6">
+    <h1 class="font-display text-5xl font-bold">
+      @if (emplacement(); as e) {
+        Page {{ e.page }}
+      } @else {
+        Lire une page
+      }
+    </h1>
+
+    @if (emplacement(); as e) {
+      <p class="mt-2 text-lg text-mine dark:text-gomme">
+        Hexagone
+        <span class="font-page text-base" [title]="e.hexagone">{{ hexagoneCourt() }}</span> · mur
+        {{ e.mur }} · étagère {{ e.etagere }} · volume {{ e.volume }}
+      </p>
+    }
+  </header>
+
+  @if (page.hasValue()) {
+    <!-- Le contenu : 40 lignes de 80 caractères, sur une feuille au trait tremblé.
+       overflow-x-auto : sur un téléphone, la feuille défile plutôt que de casser les lignes. -->
+    <div class="trait mt-6 overflow-x-auto bg-papier/80 p-4 sm:p-6 dark:bg-nuit/80">
+      <pre class="font-page text-sm leading-relaxed" aria-label="Texte de la page">{{
+        lignes().join('\n')
+      }}</pre>
+    </div>
+    <p class="mt-3 text-mine dark:text-gomme">Bibliothèque {{ page.value().bibliotheque }}</p>
+  } @else if (page.isLoading()) {
+    <!-- Pendant le chargement : des lignes fantômes à la place du texte -->
+    <div class="trait mt-6 animate-pulse space-y-3 p-6" aria-hidden="true">
+      @for (i of [1, 2, 3, 4, 5, 6, 7, 8]; track i) {
+        <div class="h-3 rounded bg-gomme/60 dark:bg-mine/40"></div>
+      }
+    </div>
+    <p class="sr-only" role="status">Chargement de la page…</p>
+  } @else if (page.error()) {
+    <div class="trait mt-6 p-6 text-crayon-rouge" role="alert">
+      <p class="font-display text-3xl font-bold">
+        @switch (page.statusCode()) {
+          @case (404) {
+            Cette page n'existe pas
+          }
+          @case (422) {
+            Cette adresse est mal écrite
+          }
+          @default {
+            Impossible de lire cette page
+          }
+        }
+      </p>
+      <ul class="mt-2 list-inside list-disc text-lg text-graphite dark:text-craie">
+        @for (message of messages(); track $index) {
+          <li>{{ message }}</li>
+        }
+      </ul>
+      @if (page.statusCode() !== 404 && page.statusCode() !== 422) {
+        <button
+          type="button"
+          class="mt-4 text-lg underline decoration-wavy underline-offset-4"
+          (click)="page.reload()"
+        >
+          Réessayer
+        </button>
+      }
+    </div>
+  }
+</div>

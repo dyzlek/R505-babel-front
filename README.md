@@ -34,6 +34,10 @@ Côté serveur, le CORS doit autoriser `http://localhost:4200`.
 npm start            # http://localhost:4200, recompile à chaque enregistrement
 ```
 
+Les pages qui lisent des données ont besoin de l'API Laravel (dépôt du back) lancée sur `http://localhost:8000`. Sans elle, la page de lecture affiche « Le serveur ne répond pas » et un bouton Réessayer.
+
+Pour essayer : `http://localhost:4200/pages/0-w1-s1-v1:1` (la toute première page), ou une adresse collée dans le formulaire de l'accueil.
+
 ## Lancer les tests
 
 ```bash
@@ -72,7 +76,8 @@ Le générateur (openapi-typescript, version épinglée) passe par `npx` : il de
 
 ## Limites connues
 
-- Seuls la coquille, l'accueil et la page 404 existent : aucun écran n'appelle encore l'API.
+- Seule la lecture d'une page appelle l'API pour l'instant (pas encore de page voisine, de hasard ni de recherche).
+- Rendue par le serveur (SSR), une adresse refusée par l'API donne une page de statut HTTP 200 et non 404 : à régler avec le SSR des pages publiques (#11).
 - `environment.ts` (production) pointe encore vers `localhost`.
 
 ## Quand Git m'a joué un tour

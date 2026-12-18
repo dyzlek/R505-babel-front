@@ -1,4 +1,5 @@
-import { estReponseErreur } from './erreurs-api';
+import { HttpErrorResponse } from '@angular/common/http';
+import { estReponseErreur, messagesErreur } from './erreurs-api';
 import type { ReponseErreur } from './schemas';
 
 describe('estReponseErreur', () => {
@@ -36,5 +37,28 @@ describe('estReponseErreur', () => {
     expect(estReponseErreur('ERR_OUT_OF_BOUNDS')).toBe(false);
     expect(estReponseErreur({ erreurs: [{ code: 'ERR_OUT_OF_BOUNDS' }] })).toBe(false);
     expect(estReponseErreur({ erreurs: [{ code: 404, champ: null, message: '' }] })).toBe(false);
+  });
+});
+
+describe('messagesErreur', () => {
+  it('reprend les messages écrits par le serveur', () => {
+    const erreur = new HttpErrorResponse({
+      status: 404,
+      error: {
+        erreurs: [{ code: 'ERR_OUT_OF_BOUNDS', champ: 'mur', message: 'Le mur va de 1 à 4.' }],
+      },
+    });
+
+    expect(messagesErreur(erreur)).toEqual(['Le mur va de 1 à 4.']);
+  });
+
+  it('explique un serveur injoignable (statut 0)', () => {
+    expect(messagesErreur(new HttpErrorResponse({ status: 0 }))[0]).toContain('ne répond pas');
+  });
+
+  it("donne au moins le code quand la réponse n'a pas la forme du contrat", () => {
+    expect(messagesErreur(new HttpErrorResponse({ status: 500, error: 'boum' }))).toEqual([
+      'Une erreur est survenue (code 500).',
+    ]);
   });
 });

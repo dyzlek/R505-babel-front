@@ -5,6 +5,12 @@ import { Accueil } from './accueil/accueil';
 export const routes: Routes = [
   { path: '', component: Accueil, title: 'La Bibliothèque de Babel' },
   {
+    // L'adresse est un paramètre : /pages/0-w1-s1-v1:1. Chargée à part, comme toute page secondaire.
+    path: 'pages/:adresse',
+    loadComponent: () => import('./lecture/lecture').then((m) => m.Lecture),
+    title: 'Lire une page · Babel',
+  },
+  {
     path: '**',
     // Chargement différé : ce code n'est téléchargé que si on tombe sur une adresse inconnue
     loadComponent: () => import('./layout/introuvable/introuvable').then((m) => m.Introuvable),
