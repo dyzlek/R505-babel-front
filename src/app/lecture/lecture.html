@@ -1,9 +1,7 @@
 <!-- w-fit : la colonne prend la largeur de la feuille (80 caractères), mx-auto la centre.
      max-w-full : sur un téléphone, elle ne dépasse jamais l'écran. -->
 <div class="mx-auto w-fit max-w-full">
-  <a routerLink="/" class="text-lg underline decoration-wavy underline-offset-4 hover:text-encre"
-    >← Accueil</a
-  >
+  <a routerLink="/" class="text-lg vague hover:text-encre">← Accueil</a>
 
   <header class="mt-6">
     <h1 class="font-display text-5xl font-bold">
@@ -114,13 +112,7 @@
         }
       </ul>
       @if (page.statusCode() !== 404 && page.statusCode() !== 422) {
-        <button
-          type="button"
-          class="mt-4 text-lg underline decoration-wavy underline-offset-4"
-          (click)="page.reload()"
-        >
-          Réessayer
-        </button>
+        <button type="button" class="mt-4 text-lg vague" (click)="page.reload()">Réessayer</button>
       }
     </div>
   }

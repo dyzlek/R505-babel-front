@@ -103,9 +103,18 @@
   }
 }
 
+/* Le soulignement au crayon, en vague, pour tous les liens.
+   text-decoration-skip-ink: none : par défaut, le navigateur coupe le trait sous les lettres
+   qui descendent (g, p, q), ce qui hache la vague. Un crayon ne s'arrête pas : on trace d'un trait.
+   underline-offset en em : l'écart suit la taille du texte. */
+@utility vague {
+  @apply underline decoration-wavy underline-offset-[0.25em];
+  text-decoration-skip-ink: none;
+}
+
 /* Un lien vers une page voisine : souligné d'une vague, rouge au survol */
 @utility lien-voisin {
-  @apply underline decoration-wavy underline-offset-4 hover:text-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre focus-visible:outline-dashed;
+  @apply vague hover:text-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre focus-visible:outline-dashed;
 }
 
 /* Une flèche ‹ › vers un volume, une étagère, un mur ou un hexagone voisin.

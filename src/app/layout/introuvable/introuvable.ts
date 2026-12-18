@@ -16,9 +16,7 @@ import { RouterLink } from '@angular/router';
       <p class="mt-2 text-xl text-mine dark:text-gomme">
         Même la Bibliothèque de Babel a ses limites.
       </p>
-      <a
-        routerLink="/"
-        class="mt-8 inline-block text-xl underline decoration-wavy underline-offset-4 hover:text-crayon-rouge"
+      <a routerLink="/" class="mt-8 inline-block text-xl vague hover:text-crayon-rouge"
         >Retour à l'accueil</a
       >
     </section>
