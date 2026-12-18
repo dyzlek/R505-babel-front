@@ -1,0 +1,24 @@
+<header class="border-b border-stone-300 bg-white/70 dark:border-stone-800 dark:bg-stone-900">
+  <nav
+    class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6"
+    aria-label="Navigation principale"
+  >
+    <a
+      routerLink="/"
+      class="rounded font-display text-2xl font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sepia"
+    >
+      Babel
+    </a>
+
+    <!-- Les liens vers la lecture, la recherche et le compte arriveront avec leurs issues -->
+    <a
+      routerLink="/"
+      routerLinkActive="text-sepia dark:text-dorure"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      class="text-sm font-medium hover:text-sepia dark:hover:text-dorure"
+    >
+      Accueil
+    </a>
+  </nav>
+</header>

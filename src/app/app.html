@@ -1,4 +1,14 @@
-<main class="mx-auto max-w-3xl p-8">
-  <h1 class="text-3xl font-semibold">La Bibliothèque de Babel</h1>
-  <router-outlet />
-</main>
+<div class="flex min-h-dvh flex-col">
+  <app-navbar />
+
+  <!-- flex-1 : le contenu prend la place libre, le pied de page reste en bas -->
+  <main class="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6">
+    <router-outlet />
+  </main>
+
+  <footer
+    class="border-t border-stone-300 py-6 text-center text-sm text-stone-500 dark:border-stone-800"
+  >
+    La Bibliothèque de Babel · BUT MMI 3, R5.05
+  </footer>
+</div>
