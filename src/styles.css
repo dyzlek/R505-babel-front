@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
-/* Direction artistique : un carnet de croquis. Papier blanc et trait de crayon le jour,
-   page noire et craie la nuit. Une seule couleur vive, l'encre rouge, et seulement pour attirer l'œil.
+/* Direction artistique : un cahier quadrillé, dessiné aux crayons de couleur.
+   Le trait reste en graphite ; la couleur sert à remplir (hachures) et à attirer l'œil.
    Chaque variable déclarée ici fabrique ses utilitaires : --color-graphite donne
    bg-graphite, text-graphite, border-graphite... Changer une valeur ici change tout le site. */
 @theme {
@@ -18,7 +18,35 @@
   --color-gomme: oklch(0.86 0 0);
   --color-nuit: oklch(0.14 0 0);
   --color-craie: oklch(0.94 0 0);
-  --color-encre: oklch(0.55 0.17 25);
+
+  /* La trousse de crayons de couleur : même clarté environ, seule la teinte change */
+  --color-crayon-rouge: oklch(0.64 0.19 25);
+  --color-crayon-orange: oklch(0.76 0.15 65);
+  --color-crayon-jaune: oklch(0.86 0.15 95);
+  --color-crayon-bleu: oklch(0.62 0.15 255);
+  --color-encre: var(--color-crayon-rouge); /* l'accent : lien actif, focus, 404 */
+}
+
+/* Le fond de cahier : deux séries de lignes fines, horizontales et verticales */
+@utility quadrillage {
+  --couleur-carreau: oklch(0.72 0.06 245 / 0.28);
+  background-image:
+    linear-gradient(var(--couleur-carreau) 1px, transparent 1px),
+    linear-gradient(90deg, var(--couleur-carreau) 1px, transparent 1px);
+  background-size: 24px 24px;
+  @variant dark {
+    --couleur-carreau: oklch(1 0 0 / 0.07);
+  }
+}
+
+/* Un remplissage aux crayons de couleur : des hachures en biais.
+   La couleur se choisit avec la variable --hachure (par défaut celle du texte). */
+@utility hachures {
+  background-image: repeating-linear-gradient(
+    -55deg,
+    var(--hachure, currentColor) 0 2px,
+    transparent 2px 6px
+  );
 }
 
 /* Un contour tracé à la main : les quatre angles n'ont pas le même arrondi */
