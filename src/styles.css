@@ -103,6 +103,31 @@
   }
 }
 
+/* Le soulignement au crayon, en vague, pour tous les liens.
+   text-decoration-skip-ink: none : par défaut, le navigateur coupe le trait sous les lettres
+   qui descendent (g, p, q), ce qui hache la vague. Un crayon ne s'arrête pas : on trace d'un trait.
+   underline-offset en em : l'écart suit la taille du texte. */
+@utility vague {
+  @apply underline decoration-wavy underline-offset-[0.25em];
+  text-decoration-skip-ink: none;
+}
+
+/* Un lien vers une page voisine : souligné d'une vague, rouge au survol */
+@utility lien-voisin {
+  @apply vague hover:text-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre focus-visible:outline-dashed;
+}
+
+/* Une flèche ‹ › vers un volume, une étagère, un mur ou un hexagone voisin.
+   Pas de soulignement : sous un seul caractère, la vague ressemblait à une coche.
+   Une zone de 2 rem de côté, plus facile à toucher du doigt que le seul caractère. */
+@utility fleche-voisine {
+  @apply inline-grid size-8 place-items-center rounded-full text-2xl leading-none;
+}
+
+a.fleche-voisine {
+  @apply hover:bg-gomme/40 hover:text-encre focus-visible:outline-2 focus-visible:outline-encre focus-visible:outline-dashed dark:hover:bg-mine/30;
+}
+
 /* Un champ de saisie : tracé à la main lui aussi */
 @utility saisie {
   @apply trait block w-full bg-transparent px-3 py-2 placeholder:text-mine focus:outline-2 focus:outline-offset-2 focus:outline-encre focus:outline-dashed;
