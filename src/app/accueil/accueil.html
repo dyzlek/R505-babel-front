@@ -1,0 +1,159 @@
+<section class="flex flex-col items-start gap-10 py-10 md:flex-row md:items-center">
+  <div class="md:flex-1">
+    <h1
+      class="bouillon-plume font-display text-5xl leading-none font-bold text-balance sm:text-7xl"
+    >
+      La Bibliothèque de Babel
+    </h1>
+    <p class="mt-6 max-w-prose text-xl leading-relaxed text-mine dark:text-gomme">
+      Une bibliothèque qui contient toutes les pages possibles : 3 200 caractères pris parmi 29
+      symboles. Chaque adresse ouvre une page de lettres sans suite, et une phrase peut s'y cacher.
+    </p>
+  </div>
+
+  <!-- Le croquis : trois salles hexagonales (les salles de Babel), coloriées aux crayons,
+       reliées par des flèches. Chaque groupe bouillonne avec son propre décalage.
+       Décoratif : le texte qui compte est au-dessus, donc caché aux lecteurs d'écran. -->
+  <svg
+    class="w-full max-w-sm shrink-0 md:w-96"
+    viewBox="0 0 320 268"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <defs>
+      <!-- Des hachures en biais, une par crayon : le coloriage -->
+      <pattern
+        id="hach-orange"
+        width="6"
+        height="6"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(35)"
+      >
+        <line
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="6"
+          style="stroke: var(--color-crayon-orange)"
+          stroke-width="2.4"
+        />
+      </pattern>
+      <pattern
+        id="hach-bleu"
+        width="6"
+        height="6"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(-40)"
+      >
+        <line
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="6"
+          style="stroke: var(--color-crayon-bleu)"
+          stroke-width="2.4"
+        />
+      </pattern>
+      <pattern
+        id="hach-rouge"
+        width="6"
+        height="6"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(60)"
+      >
+        <line
+          x1="0"
+          y1="0"
+          x2="0"
+          y2="6"
+          style="stroke: var(--color-crayon-rouge)"
+          stroke-width="2.4"
+        />
+      </pattern>
+    </defs>
+
+    <!-- Lire : la salle du haut, avec quelques rayons. Chaque étiquette est écrite sous sa salle. -->
+    <g class="bouillon" style="--decalage: 0s">
+      <path
+        d="M161 24 L194 43 L195 81 L160 101 L126 81 L125 43 Z"
+        fill="url(#hach-orange)"
+        stroke="none"
+        opacity=".85"
+      />
+      <path d="M160 20 L196 41 L197 83 L160 104 L124 83 L123 41 Z" />
+      <path
+        d="M160 6 v-4 M214 30 l5 -4 M215 95 l5 3 M106 30 l-5 -4 M105 95 l-5 3"
+        style="stroke: var(--color-crayon-orange)"
+      />
+      <text
+        x="160"
+        y="132"
+        text-anchor="middle"
+        class="font-display"
+        font-size="26"
+        font-weight="700"
+        fill="currentColor"
+        stroke="none"
+      >
+        lire
+      </text>
+    </g>
+
+    <!-- Chercher : en bas à gauche -->
+    <g class="bouillon" style="--decalage: -0.13s">
+      <path
+        d="M69 150 L102 169 L103 207 L68 227 L34 207 L33 169 Z"
+        fill="url(#hach-bleu)"
+        stroke="none"
+        opacity=".85"
+      />
+      <path d="M68 146 L104 167 L105 209 L68 230 L32 209 L31 167 Z" />
+      <text
+        x="68"
+        y="258"
+        text-anchor="middle"
+        class="font-display"
+        font-size="26"
+        font-weight="700"
+        fill="currentColor"
+        stroke="none"
+      >
+        chercher
+      </text>
+    </g>
+
+    <!-- Garder : en bas à droite -->
+    <g class="bouillon" style="--decalage: -0.26s">
+      <path
+        d="M253 150 L286 169 L287 207 L252 227 L218 207 L217 169 Z"
+        fill="url(#hach-rouge)"
+        stroke="none"
+        opacity=".85"
+      />
+      <path d="M252 146 L288 167 L289 209 L252 230 L216 209 L215 167 Z" />
+      <text
+        x="252"
+        y="258"
+        text-anchor="middle"
+        class="font-display"
+        font-size="26"
+        font-weight="700"
+        fill="currentColor"
+        stroke="none"
+      >
+        garder
+      </text>
+    </g>
+
+    <!-- Les flèches : chercher mène à lire, lire à garder, garder ramène à chercher -->
+    <g class="bouillon" style="--decalage: -0.2s" stroke-width="2">
+      <path d="M200 96 Q 232 112 240 140 M240 140 l 2.4 -9.7 M240 140 l -7.2 -7" />
+      <path d="M212 214 Q 160 236 110 214 M110 214 l 5.9 8.1 M110 214 l 9.9 -1.1" />
+      <path d="M80 140 Q 90 110 122 96 M122 96 l -9.9 -1.1 M122 96 l -5.9 8.1" />
+    </g>
+  </svg>
+</section>
