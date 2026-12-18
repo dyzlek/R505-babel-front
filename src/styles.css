@@ -1,3 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+/* Le thème de la bibliothèque. Chaque variable déclarée ici fabrique ses utilitaires :
+   --color-encre donne bg-encre, text-encre, border-encre, outline-encre...
+   Changer une valeur ici change tout le site. */
+@theme {
+  /* Les titres et le texte des pages : une police à empattements, comme un vieux livre */
+  --font-display: Georgia, 'Times New Roman', serif;
+  /* Le texte d'une page de Babel : chaque caractère a la même largeur */
+  --font-page: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* OKLCH : clarté, intensité, teinte. On fonce ou on éclaircit en ne touchant qu'au premier nombre. */
+  --color-parchemin: oklch(0.97 0.015 85);
+  --color-encre: oklch(0.25 0.03 60);
+  --color-sepia: oklch(0.52 0.11 55);
+  --color-dorure: oklch(0.8 0.13 85);
+}
+
+/* Un utilitaire maison pour les champs de saisie : ce sont des balises natives,
+   toutes habillées pareil, pas besoin d'un composant. */
+@utility saisie {
+  @apply block w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm shadow-xs placeholder:text-stone-400 focus:border-sepia focus:outline-2 focus:outline-sepia/30 dark:border-stone-700 dark:bg-stone-900;
+}
