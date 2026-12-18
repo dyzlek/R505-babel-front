@@ -21,10 +21,10 @@ npm ci
 
 Pas de fichier `.env` : tout ce qui est dans le front part dans le navigateur, donc **aucun secret ici**. Le seul réglage est l'adresse de l'API, dans `src/environments/` :
 
-| Fichier | Utilisé par | `apiUrl` |
-|---|---|---|
-| `environment.development.ts` | `npm start` | `http://localhost:8000/api/v1` |
-| `environment.ts` | `npm run build` | à remplacer par l'adresse publique avant une mise en ligne |
+| Fichier                      | Utilisé par     | `apiUrl`                                                   |
+| ---------------------------- | --------------- | ---------------------------------------------------------- |
+| `environment.development.ts` | `npm start`     | `http://localhost:8000/api/v1`                             |
+| `environment.ts`             | `npm run build` | à remplacer par l'adresse publique avant une mise en ligne |
 
 Côté serveur, le CORS doit autoriser `http://localhost:4200`.
 
@@ -41,6 +41,16 @@ npm test -- --watch=false   # Vitest, une seule passe
 npm run build               # compilation de production, avec SSR (dist/babel)
 ```
 
+## Direction artistique
+
+Un cahier quadrillé dessiné aux crayons de couleur, avec un trait qui « bouillonne » comme un dessin animé fait image par image. Tout est réglé dans `src/styles.css` :
+
+- les couleurs et les polices dans `@theme` (`papier`, `graphite`, `crayon-rouge`…) ;
+- les utilitaires maison : `quadrillage`, `hachures`, `trait`, `ligne-crayon`, `saisie`, `bouillon` ;
+- les filtres SVG du trait qui bouillonne dans `src/app/ui/filtres-crayon/`.
+
+Les polices (Caveat, Patrick Hand, licence OFL) viennent de paquets npm et sont servies par le site lui-même : aucune requête vers un site tiers. Si le système demande moins d'animations (`prefers-reduced-motion`), plus rien ne bouge.
+
 ## Organisation du travail
 
 - Une **issue** par chose à faire, une **branche** par issue (`feat/…`, `fix/…`, `docs/…`), fusionnée dans `main` par une **pull request** qui ferme l'issue (`Closes #n`).
@@ -49,5 +59,5 @@ npm run build               # compilation de production, avec SSR (dist/babel)
 
 ## Limites connues
 
-- Seul le socle existe : la page d'accueil affiche un titre, aucun écran n'appelle encore l'API.
+- Seuls la coquille, l'accueil et la page 404 existent : aucun écran n'appelle encore l'API.
 - `environment.ts` (production) pointe encore vers `localhost`.
