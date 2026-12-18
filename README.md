@@ -54,6 +54,16 @@ Un cahier quadrillé dessiné aux crayons de couleur, avec un trait qui « bouil
 
 Les polices (Caveat, Patrick Hand, licence OFL) viennent de paquets npm et sont servies par le site lui-même : aucune requête vers un site tiers. Si le système demande moins d'animations (`prefers-reduced-motion`), plus rien ne bouge.
 
+## Types du contrat d'API
+
+Le front suit le contrat commun v1.1.0, copié dans `docs/contrat/openapi.yaml`. Les types TypeScript en sont générés dans `src/app/http/contrat.ts` (à ne jamais modifier à la main) :
+
+```bash
+npm run contrat     # à relancer quand le contrat change, puis committer contrat.ts
+```
+
+Le générateur (openapi-typescript, version épinglée) passe par `npx` : il demande TypeScript 5 alors que le projet est en TypeScript 6, et le fichier généré étant commité, ni l'installation ni le build n'en ont besoin. Les noms courts (`PageLue`, `ReponseErreur`…) sont dans `src/app/http/schemas.ts`.
+
 ## Organisation du travail
 
 - Une **issue** par chose à faire, une **branche** par issue (`feat/…`, `fix/…`, `docs/…`), fusionnée dans `main` par une **pull request** qui ferme l'issue (`Closes #n`).
@@ -64,3 +74,12 @@ Les polices (Caveat, Patrick Hand, licence OFL) viennent de paquets npm et sont 
 
 - Seuls la coquille, l'accueil et la page 404 existent : aucun écran n'appelle encore l'API.
 - `environment.ts` (production) pointe encore vers `localhost`.
+
+## Quand Git m'a joué un tour
+
+**18 décembre, PR #18 fusionnée dans la mauvaise branche.**
+
+- _Ce que je voulais faire_ : la PR #18 (types du contrat) avait besoin de la PR #17 (`.prettierignore`). Sa branche partait donc de `chore/fins-de-ligne`, et la PR visait cette branche. Le plan : fusionner #17, supprimer sa branche, laisser GitHub repasser #18 sur `main`, puis fusionner #18.
+- _Ce qui s'est passé_ : j'ai fusionné #17 sans cliquer sur « Delete branch ». GitHub n'a donc pas changé la cible de #18, que j'ai fusionnée dans `chore/fins-de-ligne`. Les types du contrat n'étaient pas dans `main`, et l'issue #3 est restée ouverte (`Closes #3` ne joue qu'à une fusion dans la branche principale).
+- _Ce que j'ai fait_ : rien n'était perdu, les commits étaient sur `feat/types-contrat`. J'ai ouvert une nouvelle PR de cette branche vers `main`.
+- _Ce qu'il aurait fallu faire_ : vérifier la branche cible (« base ») juste avant de cliquer sur « Merge », ou changer la cible de #18 vers `main` à la main (« Edit » à côté du titre). Pour que ça ne se reproduise pas : activer « Automatically delete head branches » dans les réglages du dépôt, qui supprime la branche à chaque fusion et repasse les PR qui en dépendent sur `main`.
