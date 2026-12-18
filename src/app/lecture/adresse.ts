@@ -28,14 +28,3 @@ export function decouperAdresse(adresse: string): Emplacement | null {
     page: Number(page),
   };
 }
-
-// Une page fait 3 200 caractères : on l'affiche en 40 lignes de 80, comme dans la nouvelle.
-export function enLignes(texte: string, largeur = 80): string[] {
-  const lignes: string[] = [];
-
-  for (let debut = 0; debut < texte.length; debut += largeur) {
-    lignes.push(texte.slice(debut, debut + largeur));
-  }
-
-  return lignes;
-}

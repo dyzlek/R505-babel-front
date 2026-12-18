@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Infos } from '../bibliotheque/infos';
 import { messagesErreur } from '../http/erreurs-api';
-import { decouperAdresse, enLignes } from './adresse';
+import { decouperAdresse } from './adresse';
 import { LectureApi } from './lecture-api';
 import { type Niveau, type Voisinage, voisine } from './voisine';
 
@@ -51,11 +51,6 @@ export class Lecture {
 
     return hexagone.length > 24 ? `${hexagone.slice(0, 10)}…${hexagone.slice(-10)}` : hexagone;
   });
-
-  // On teste hasValue() avant value() : lire value() d'une ressource en erreur lève une exception
-  protected readonly lignes = computed(() =>
-    this.page.hasValue() ? enLignes(this.page.value().texte) : [],
-  );
 
   protected readonly messages = computed(() => messagesErreur(this.page.error()));
 

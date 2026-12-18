@@ -51,20 +51,15 @@ describe('Lecture', () => {
     http.expectOne(URL_PAGE);
   });
 
-  it('affiche le texte en 40 lignes de 80 caractères', async () => {
+  it('affiche les 3 200 caractères, sans en couper ni en corriger aucun', async () => {
     const { fixture, page, http } = ouvrir(ADRESSE);
-    const lue: Partial<PageLue> = {
-      bibliotheque: 'dylan-babel',
-      adresse: ADRESSE,
-      texte: 'ab'.repeat(1600),
-    };
+    // Des espaces en série et en bout de « ligne » : ils doivent tous rester
+    const texte = 'ab  '.repeat(800);
 
-    http.expectOne(URL_PAGE).flush(lue);
+    http.expectOne(URL_PAGE).flush({ bibliotheque: 'dylan-babel', adresse: ADRESSE, texte });
     await fixture.whenStable();
 
-    const lignes = page.querySelector('pre')?.textContent?.split('\n') ?? [];
-    expect(lignes).toHaveLength(40);
-    expect(lignes[0]).toHaveLength(80);
+    expect(page.querySelector('pre')?.textContent).toBe(texte);
     expect(page.textContent).toContain('Bibliothèque dylan-babel');
   });
 
