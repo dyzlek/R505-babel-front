@@ -71,6 +71,7 @@
       repeat-x;
     mask-size: 120px 6px;
     opacity: 0.8;
+    @apply bouillon;
   }
 }
 @utility ligne-crayon-haut {
@@ -84,4 +85,46 @@
 /* Un champ de saisie : tracé à la main lui aussi */
 @utility saisie {
   @apply trait block w-full bg-transparent px-3 py-2 placeholder:text-mine focus:outline-2 focus:outline-offset-2 focus:outline-encre focus:outline-dashed;
+}
+
+/* Le trait qui bouillonne : on change de filtre (app-filtres-crayon) à chaque tiers du cycle.
+   steps(1, end) : aucun fondu entre deux images, comme une animation dessinée à la main. */
+@keyframes bouillir {
+  0% {
+    filter: url(#crayon-1);
+  }
+  33.33% {
+    filter: url(#crayon-2);
+  }
+  66.66% {
+    filter: url(#crayon-3);
+  }
+}
+@keyframes bouillir-plume {
+  0% {
+    filter: url(#plume-1);
+  }
+  33.33% {
+    filter: url(#plume-2);
+  }
+  66.66% {
+    filter: url(#plume-3);
+  }
+}
+
+/* --decalage décale le départ, pour que deux dessins voisins ne tremblent pas en même temps.
+   Mouvement réduit demandé par le système : le trait reste tremblé, mais immobile. */
+@utility bouillon {
+  animation: bouillir 0.4s steps(1, end) var(--decalage, 0s) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    filter: url(#crayon-1);
+  }
+}
+@utility bouillon-plume {
+  animation: bouillir-plume 0.4s steps(1, end) var(--decalage, 0s) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    filter: url(#plume-1);
+  }
 }

@@ -8,7 +8,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <section class="py-20 text-center">
       <p
-        class="inline-block -rotate-3 font-display text-9xl leading-none font-bold text-crayon-rouge"
+        class="bouillon inline-block -rotate-3 font-display text-9xl leading-none font-bold text-crayon-rouge"
       >
         404
       </p>
