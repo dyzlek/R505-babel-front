@@ -76,7 +76,7 @@ Le générateur (openapi-typescript, version épinglée) passe par `npx` : il de
 
 ## Limites connues
 
-- Pas encore de page au hasard ni de recherche : seules la lecture et les pages voisines existent.
+- Pas encore de recherche ni de compte : la lecture, les pages voisines et le hasard existent.
 - Rendue par le serveur (SSR), une adresse refusée par l'API donne une page de statut HTTP 200 et non 404 : à régler avec le SSR des pages publiques (#11).
 - `environment.ts` (production) pointe encore vers `localhost`.
 
