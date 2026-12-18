@@ -60,25 +60,25 @@
               @if (v[n.niveau].precedente; as precedente) {
                 <a
                   [routerLink]="['/pages', precedente]"
-                  class="lien-voisin px-1"
+                  class="fleche-voisine"
                   [attr.aria-label]="n.precedent"
                   [title]="n.precedent"
                   >‹</a
                 >
               } @else {
-                <span class="px-1 text-gomme dark:text-mine" aria-hidden="true">‹</span>
+                <span class="fleche-voisine text-gomme dark:text-mine" aria-hidden="true">‹</span>
               }
               <span>{{ n.nom }}</span>
               @if (v[n.niveau].suivante; as suivante) {
                 <a
                   [routerLink]="['/pages', suivante]"
-                  class="lien-voisin px-1"
+                  class="fleche-voisine"
                   [attr.aria-label]="n.suivant"
                   [title]="n.suivant"
                   >›</a
                 >
               } @else {
-                <span class="px-1 text-gomme dark:text-mine" aria-hidden="true">›</span>
+                <span class="fleche-voisine text-gomme dark:text-mine" aria-hidden="true">›</span>
               }
             </li>
           }
