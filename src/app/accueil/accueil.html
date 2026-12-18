@@ -9,6 +9,16 @@
       Une bibliothèque qui contient toutes les pages possibles : 3 200 caractères pris parmi 29
       symboles. Chaque adresse ouvre une page de lettres sans suite, et une phrase peut s'y cacher.
     </p>
+
+    <div class="mt-8 max-w-xl">
+      <h2 class="font-display text-3xl font-bold">Ouvrir une page</h2>
+      <app-ouvrir-adresse class="mt-3 block" />
+      <a
+        [routerLink]="['/pages', premiereAdresse]"
+        class="text-lg underline decoration-wavy underline-offset-4 hover:text-encre"
+        >ou commencer par la toute première page</a
+      >
+    </div>
   </div>
 
   <!-- Le croquis : trois salles hexagonales (les salles de Babel), coloriées aux crayons,
