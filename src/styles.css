@@ -57,27 +57,48 @@
 }
 
 /* Une ligne de crayon qui ondule, sous l'élément (barre du haut) ou au-dessus (pied de page).
-   Le dessin est un masque : la ligne prend la couleur du texte, en clair comme en sombre. */
+   Le dessin est un masque : la ligne prend la couleur du texte, en clair comme en sombre.
+   Animation : trois dessins de la même ligne, un peu différents (forme, épaisseur), qui se
+   succèdent sans fondu et en glissant d'un tiers de vague à chaque image. La ligne tremble
+   et avance, comme un trait redessiné à chaque image d'un dessin animé.
+   (Un filtre de déformation ne convient pas ici : sur 8 px de haut, il coupe des morceaux.) */
+@keyframes ligne-qui-bout {
+  0% {
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'><path d='M0 4 Q10 2 20 4 Q30 6 40 4.2 Q50 2.4 60 4 Q70 5.8 80 3.8 Q90 2 100 4 Q110 6 120 4' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/></svg>");
+    mask-position: 0 0;
+  }
+  33.33% {
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'><path d='M0 4.3 Q10 2.3 21 4.1 Q31 5.7 41 3.9 Q51 1.9 61 4.2 Q71 6.1 81 4 Q91 2.3 101 3.8 Q111 5.9 120 4.3' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round'/></svg>");
+    mask-position: -13px 0;
+  }
+  66.66% {
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'><path d='M0 3.8 Q9 1.8 19 3.9 Q29 6.2 39 4 Q49 2.2 59 3.7 Q69 5.6 79 4.1 Q89 1.9 99 4.2 Q109 6 120 3.8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/></svg>");
+    mask-position: -27px 0;
+  }
+}
 @utility ligne-crayon {
   position: relative;
   &::after {
     content: '';
     position: absolute;
     inset-inline: 0;
-    bottom: -3px;
-    height: 6px;
+    bottom: -4px;
+    height: 8px;
     background-color: currentColor;
-    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 6' preserveAspectRatio='none'><path d='M0 3 Q 10 1 20 3 T 40 3.2 T 60 3.6 T 80 2.6 T 100 3 T 120 3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/></svg>")
-      repeat-x;
-    mask-size: 120px 6px;
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'><path d='M0 4 Q10 2 20 4 Q30 6 40 4.2 Q50 2.4 60 4 Q70 5.8 80 3.8 Q90 2 100 4 Q110 6 120 4' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'/></svg>");
+    mask-repeat: repeat-x;
+    mask-size: 120px 8px;
     opacity: 0.8;
-    @apply bouillon;
+    animation: ligne-qui-bout 0.6s steps(1, end) infinite;
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 }
 @utility ligne-crayon-haut {
   @apply ligne-crayon;
   &::after {
-    top: -3px;
+    top: -4px;
     bottom: auto;
   }
 }
