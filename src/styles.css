@@ -130,6 +130,12 @@
   }
 }
 
+/* Le bouton d'envoi d'un formulaire : cadre tracé à la main, qui bouillonne.
+   Mobile d'abord : pleine largeur sur un téléphone (facile à toucher), à sa taille dès sm. */
+@utility bouton-crayon {
+  @apply trait bouillon w-full cursor-pointer px-5 py-2 font-display text-2xl font-bold hover:text-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre focus-visible:outline-dashed disabled:cursor-wait disabled:opacity-60 sm:w-auto sm:self-start;
+}
+
 /* Le texte trouvé dans une page (V7) : un coup de surligneur jaune, lisible en clair comme
    en sombre (le texte reste foncé sur le jaune) */
 @utility surlignage {

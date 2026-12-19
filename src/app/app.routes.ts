@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Accueil } from './accueil/accueil';
+import { membreConnecte, visiteur } from './auth/gardes';
 
 // Le routeur essaie les routes dans l'ordre : les routes fixes d'abord, '**' toujours en dernier
 export const routes: Routes = [
@@ -8,6 +9,25 @@ export const routes: Routes = [
     path: 'recherche',
     loadComponent: () => import('./recherche/recherche').then((m) => m.Recherche),
     title: 'Chercher un texte · Babel',
+  },
+  {
+    path: 'connexion',
+    canActivate: [visiteur],
+    loadComponent: () => import('./auth/connexion').then((m) => m.Connexion),
+    title: 'Connexion · Babel',
+  },
+  {
+    path: 'inscription',
+    canActivate: [visiteur],
+    loadComponent: () => import('./auth/inscription').then((m) => m.Inscription),
+    title: 'Créer un compte · Babel',
+  },
+  {
+    // Réservée aux membres : la garde renvoie un visiteur vers /connexion?retour=/moi
+    path: 'moi',
+    canActivate: [membreConnecte],
+    loadComponent: () => import('./compte/profil').then((m) => m.Profil),
+    title: 'Mon compte · Babel',
   },
   {
     // L'adresse est un paramètre : /pages/0-w1-s1-v1:1. Chargée à part, comme toute page secondaire.

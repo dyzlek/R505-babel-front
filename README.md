@@ -74,9 +74,19 @@ Le générateur (openapi-typescript, version épinglée) passe par `npx` : il de
 - Messages de commit au format `type(portée): description` (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`).
 - `main` doit toujours compiler et passer les tests.
 
+## Comptes
+
+Inscription sur `/inscription`, connexion sur `/connexion`, profil et déconnexion sur `/moi`. Les comptes de démonstration du back (`php artisan migrate:fresh --seed`, voir son README) marchent aussi.
+
+- Le jeton est joint **seulement** aux requêtes vers notre API (`src/app/auth/intercepteurs.ts`, testé) ;
+- un 401 sur une requête qui portait le jeton fait oublier la session et ramène à `/connexion?retour=…` ;
+- la garde de `/moi` évite une page vide, mais c'est l'API qui protège les données.
+
 ## Limites connues
 
-- Pas encore de compte ni de recherche sur le réseau : la lecture, les pages voisines, le hasard et la recherche locale existent.
+- Pas encore de recherche sur le réseau ni de données de membre (marque-pages, collections) : la lecture, les pages voisines, le hasard, la recherche locale et les comptes existent.
+- Le jeton de session est gardé dans le `localStorage` (le contrat impose un jeton Bearer, pas un cookie) : un script injecté pourrait le lire. Angular échappe tout ce qu'il affiche et le code n'utilise jamais `innerHTML`.
+- `/connexion`, `/inscription` et `/moi` sont rendues dans le navigateur seulement : le serveur ne voit pas le jeton.
 - Le texte cherché voyage dans l'URL de la page trouvée (`?texte=`), pour que le lien se partage : moins de 7 Ko avec l'adresse, sous la limite courante des serveurs (8 Ko).
 - Rendue par le serveur (SSR), une adresse refusée par l'API donne une page de statut HTTP 200 et non 404 : à régler avec le SSR des pages publiques (#11).
 - `environment.ts` (production) pointe encore vers `localhost`.
