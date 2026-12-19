@@ -51,23 +51,23 @@
           @if (v.page.precedente; as precedente) {
             <a [routerLink]="['/pages', precedente]" rel="prev" class="lien-voisin"
               >← <span class="sm:hidden">Précédente</span
-              ><span class="max-sm:hidden">Page précédente</span></a
+              ><span class="hidden sm:inline">Page précédente</span></a
             >
           } @else {
             <span class="text-gomme dark:text-mine"
               >← <span class="sm:hidden">Début</span
-              ><span class="max-sm:hidden">Première page</span></span
+              ><span class="hidden sm:inline">Première page</span></span
             >
           }
           @if (v.page.suivante; as suivante) {
             <a [routerLink]="['/pages', suivante]" rel="next" class="lien-voisin"
               ><span class="sm:hidden">Suivante</span
-              ><span class="max-sm:hidden">Page suivante</span> →</a
+              ><span class="hidden sm:inline">Page suivante</span> →</a
             >
           } @else {
             <span class="text-gomme dark:text-mine"
               ><span class="sm:hidden">Fin</span
-              ><span class="max-sm:hidden">Dernière page</span> →</span
+              ><span class="hidden sm:inline">Dernière page</span> →</span
             >
           }
         </div>
