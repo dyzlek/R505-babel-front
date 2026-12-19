@@ -1,10 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../auth/auth';
 
 // /moi : le membre connecté (M1), derrière la garde membreConnecte.
 // Les données viennent de GET /app/moi, déjà demandé au démarrage : pas de nouvel appel.
 @Component({
+  imports: [RouterLink],
   selector: 'app-profil',
   template: `
     @if (auth.membre(); as membre) {
@@ -20,7 +21,10 @@ import { Auth } from '../auth/auth';
           <dt class="text-mine dark:text-gomme">Membre depuis le</dt>
           <dd>{{ depuis() }}</dd>
         </dl>
-        <button type="button" class="bouton-crayon mt-8" (click)="deconnecter()">
+        <a routerLink="/moi/marque-pages" class="mt-6 inline-block text-xl vague hover:text-encre"
+          >Mes marque-pages</a
+        >
+        <button type="button" class="bouton-crayon mt-8 block" (click)="deconnecter()">
           Se déconnecter
         </button>
       </div>

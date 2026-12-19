@@ -23,6 +23,13 @@ export const routes: Routes = [
     title: 'Créer un compte · Babel',
   },
   {
+    // Route plus précise avant 'moi' : les deux sont fixes, mais l'ordre se lit mieux ainsi
+    path: 'moi/marque-pages',
+    canActivate: [membreConnecte],
+    loadComponent: () => import('./marque-pages/mes-marque-pages').then((m) => m.MesMarquePages),
+    title: 'Mes marque-pages · Babel',
+  },
+  {
     // Réservée aux membres : la garde renvoie un visiteur vers /connexion?retour=/moi
     path: 'moi',
     canActivate: [membreConnecte],

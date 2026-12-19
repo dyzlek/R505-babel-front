@@ -82,9 +82,12 @@ Inscription sur `/inscription`, connexion sur `/connexion`, profil et déconnexi
 - un 401 sur une requête qui portait le jeton fait oublier la session et ramène à `/connexion?retour=…` ;
 - la garde de `/moi` évite une page vide, mais c'est l'API qui protège les données.
 
+Une fois connecté : « Garder cette page » sous chaque page lue, et la liste sur `/moi/marque-pages` (renommer, retirer, par lots de 20).
+
 ## Limites connues
 
-- Pas encore de recherche sur le réseau ni de données de membre (marque-pages, collections) : la lecture, les pages voisines, le hasard, la recherche locale et les comptes existent.
+- Pas encore de recherche sur le réseau ni de collections : la lecture, les pages voisines, le hasard, la recherche locale, les comptes et les marque-pages existent.
+- Un marque-page vers une page d'une autre bibliothèque (M13) s'affiche dans la liste, mais sans lien : la lecture chez un pair viendra avec le réseau.
 - Le jeton de session est gardé dans le `localStorage` (le contrat impose un jeton Bearer, pas un cookie) : un script injecté pourrait le lire. Angular échappe tout ce qu'il affiche et le code n'utilise jamais `innerHTML`.
 - `/connexion`, `/inscription` et `/moi` sont rendues dans le navigateur seulement : le serveur ne voit pas le jeton.
 - Le texte cherché voyage dans l'URL de la page trouvée (`?texte=`), pour que le lien se partage : moins de 7 Ko avec l'adresse, sous la limite courante des serveurs (8 Ko).
