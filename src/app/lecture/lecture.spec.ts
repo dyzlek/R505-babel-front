@@ -12,7 +12,7 @@ const URL_PAGE = 'http://api.test/app/pages/babel-w2-s3-v17%3A204';
 
 // La page demande aussi GET /app/infos, pour le dernier hexagone (F6).
 // Par défaut, une bibliothèque d'essai assez grande pour contenir l'hexagone « babel ».
-function ouvrir(adresse: string, dernierHexagone = '100000') {
+function ouvrir(adresse: string, dernierHexagone = '100000', texte?: string) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
@@ -25,6 +25,8 @@ function ouvrir(adresse: string, dernierHexagone = '100000') {
 
   const fixture = TestBed.createComponent(Lecture);
   fixture.componentRef.setInput('adresse', adresse);
+  // ?texte= de l'URL, posé par la recherche
+  fixture.componentRef.setInput('texte', texte);
   // tick() et pas whenStable() : whenStable() attendrait la réponse, que le test n'a pas encore donnée
   TestBed.tick();
 
@@ -129,6 +131,34 @@ describe('Lecture', () => {
     expect(nav?.querySelector('a[rel="prev"]')?.getAttribute('href')).toBe(
       '/pages/zy-w4-s5-v32:410',
     );
+  });
+
+  it("surligne le texte cherché et le montre tel que le serveur l'a converti (V6, V7)", async () => {
+    const texteCherche = 'l aleph';
+    const { fixture, page, http } = ouvrir(ADRESSE, '100000', texteCherche);
+    const texte = 'l aleph' + ' '.repeat(100) + 'l aleph' + 'x'.repeat(3200 - 114);
+
+    http.expectOne(URL_PAGE).flush({ bibliotheque: 'dylan-babel', adresse: ADRESSE, texte });
+    await fixture.whenStable();
+
+    const marques = [...page.querySelectorAll('pre mark')].map((m) => m.textContent);
+    expect(marques).toEqual(['l aleph', 'l aleph']);
+    // Le surlignage n'ajoute ni ne retire aucun caractère
+    expect(page.querySelector('pre')?.textContent).toBe(texte);
+    expect(page.textContent).toContain('« l aleph »');
+    expect(page.textContent).toContain('Trouvé 2 fois');
+  });
+
+  it("sans texte cherché, rien n'est surligné", async () => {
+    const { fixture, page, http } = ouvrir(ADRESSE);
+
+    http
+      .expectOne(URL_PAGE)
+      .flush({ bibliotheque: 'dylan-babel', adresse: ADRESSE, texte: 'a'.repeat(3200) });
+    await fixture.whenStable();
+
+    expect(page.querySelector('pre mark')).toBeNull();
+    expect(page.textContent).not.toContain('Texte cherché');
   });
 
   afterEach(() => TestBed.inject(HttpTestingController).verify());
