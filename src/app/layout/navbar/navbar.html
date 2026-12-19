@@ -10,7 +10,6 @@
       Babel
     </a>
 
-    <!-- Le lien vers le compte arrivera avec son issue -->
     <a
       routerLink="/"
       routerLinkActive="trait-actif"
@@ -32,5 +31,7 @@
       libelle="Au hasard"
       classe="cursor-pointer text-lg hover:vague disabled:cursor-wait disabled:opacity-60"
     />
+    <!-- Poussé à droite (ml-auto) ; sur un téléphone, il passe à la ligne avec le reste -->
+    <app-menu-compte class="ml-auto" ngSkipHydration />
   </nav>
 </header>
