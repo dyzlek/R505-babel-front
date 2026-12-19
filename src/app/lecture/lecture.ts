@@ -1,5 +1,6 @@
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BoutonGarder } from '../marque-pages/bouton-garder';
 import { Infos } from '../bibliotheque/infos';
 import { messagesErreur } from '../http/erreurs-api';
 import { decouperPage, localiser } from '../recherche/localiser';
@@ -33,7 +34,7 @@ function cible(v: Voisinage): string | null {
 // /pages/:adresse : lire une page (V1). L'adresse vient de l'URL (withComponentInputBinding),
 // donc un lien partagé ou une page rechargée rouvre la même page.
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, BoutonGarder],
   selector: 'app-lecture',
   templateUrl: './lecture.html',
 })
