@@ -12,6 +12,7 @@ export const serverRoutes: ServerRoute[] = [
   { path: 'connexion', renderMode: RenderMode.Client },
   { path: 'inscription', renderMode: RenderMode.Client },
   { path: 'moi', renderMode: RenderMode.Client },
+  { path: 'moi/marque-pages', renderMode: RenderMode.Client },
   // Une page de la bibliothèque : il y en a trop pour les fabriquer à l'avance
   { path: 'pages/:adresse', renderMode: RenderMode.Server },
   // Une adresse inconnue : rendue à la demande, avec un vrai statut 404 pour les robots

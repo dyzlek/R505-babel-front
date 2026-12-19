@@ -1,0 +1,178 @@
+<div class="mx-auto max-w-2xl py-6 sm:py-10">
+  <a routerLink="/moi" class="text-lg vague hover:text-encre">← Mon compte</a>
+  <h1 class="mt-4 font-display text-5xl font-bold sm:text-6xl">Mes marque-pages</h1>
+
+  <p class="mt-2 min-h-6 text-crayon-rouge" role="alert">{{ erreurAction() }}</p>
+
+  <!-- Les quatre états d'une liste : contenu, vide, chargement, erreur -->
+  @if (liste.hasValue()) {
+    @let resultat = liste.value();
+    @if (resultat.elements.length > 0) {
+      <p class="text-lg text-mine dark:text-gomme" role="status">
+        {{ resultat.total }} {{ resultat.total > 1 ? 'pages gardées' : 'page gardée' }}
+      </p>
+
+      <ul class="mt-4 flex flex-col gap-4">
+        @for (marquePage of resultat.elements; track marquePage.id) {
+          <li class="trait p-4">
+            @if (enEdition() === marquePage.id) {
+              <!-- Mobile d'abord : champ et boutons empilés, côte à côte à partir de sm -->
+              <form
+                [formRoot]="formulaireTitre"
+                class="flex flex-col gap-2 sm:flex-row sm:items-start"
+                novalidate
+              >
+                <label [for]="'titre-' + marquePage.id" class="sr-only">Titre</label>
+                <div class="flex-1">
+                  <input
+                    [id]="'titre-' + marquePage.id"
+                    class="saisie w-full"
+                    placeholder="Sans titre"
+                    [formField]="formulaireTitre.titre"
+                    [attr.aria-invalid]="formulaireTitre.titre().invalid()"
+                    [attr.aria-describedby]="'titre-erreur-' + marquePage.id"
+                  />
+                  <p [id]="'titre-erreur-' + marquePage.id" class="mt-1 text-crayon-rouge">
+                    {{ formulaireTitre.titre().errors()[0]?.message }}
+                  </p>
+                </div>
+                <div class="flex gap-4">
+                  <button
+                    type="submit"
+                    class="cursor-pointer text-lg vague hover:text-encre"
+                    [disabled]="formulaireTitre().submitting()"
+                  >
+                    Enregistrer
+                  </button>
+                  <button
+                    type="button"
+                    class="cursor-pointer text-lg vague hover:text-encre"
+                    (click)="enEdition.set(null)"
+                  >
+                    Annuler
+                  </button>
+                </div>
+              </form>
+            } @else {
+              <p class="font-display text-2xl font-bold [overflow-wrap:anywhere]">
+                {{ marquePage.titre ?? 'Sans titre' }}
+              </p>
+              @if (marquePage.bibliotheque === ici()) {
+                <a
+                  [routerLink]="['/pages', marquePage.adresse]"
+                  class="text-lg vague hover:text-encre"
+                  >{{ resume(marquePage.adresse) }}</a
+                >
+              } @else {
+                <p class="text-lg">
+                  {{ resume(marquePage.adresse) }} · chez {{ marquePage.bibliotheque }}
+                </p>
+              }
+              <p class="mt-1 text-mine dark:text-gomme">
+                Gardée le {{ date(marquePage.cree_le) }}
+                @if (marquePage.a_convertir) {
+                  · adresse de l'ancienne bibliothèque, à convertir
+                }
+              </p>
+              <div class="mt-2 flex gap-6">
+                <button
+                  type="button"
+                  class="cursor-pointer text-lg vague hover:text-encre"
+                  (click)="renommer(marquePage)"
+                >
+                  Renommer
+                </button>
+                <button
+                  type="button"
+                  class="cursor-pointer text-lg vague hover:text-encre"
+                  (click)="demanderRetrait(marquePage)"
+                >
+                  Retirer
+                </button>
+              </div>
+            }
+          </li>
+        }
+      </ul>
+
+      @if (nombreDeLots() > 1) {
+        <nav
+          aria-label="Lots de marque-pages"
+          class="mt-6 flex items-center justify-between text-lg"
+        >
+          @if (lot() > 1) {
+            <a
+              routerLink="."
+              [queryParams]="{ lot: lot() - 1 }"
+              rel="prev"
+              class="vague hover:text-encre"
+              >← Plus récents</a
+            >
+          } @else {
+            <span></span>
+          }
+          <span class="text-mine dark:text-gomme">{{ lot() }} / {{ nombreDeLots() }}</span>
+          @if (lot() < nombreDeLots()) {
+            <a
+              routerLink="."
+              [queryParams]="{ lot: lot() + 1 }"
+              rel="next"
+              class="vague hover:text-encre"
+              >Plus anciens →</a
+            >
+          } @else {
+            <span></span>
+          }
+        </nav>
+      }
+    } @else if (lot() > 1) {
+      <p class="mt-6 text-lg">
+        Ce lot est vide.
+        <a routerLink="." class="vague hover:text-encre">Revenir au début</a>
+      </p>
+    } @else {
+      <p class="mt-6 text-lg">
+        Aucune page gardée pour l'instant. Sous chaque page lue, « Garder cette page » l'ajoute ici.
+      </p>
+    }
+  } @else if (liste.isLoading()) {
+    <div class="mt-6 flex animate-pulse flex-col gap-4" aria-hidden="true">
+      @for (i of [1, 2, 3]; track i) {
+        <div class="h-24 rounded bg-gomme/60 dark:bg-mine/40"></div>
+      }
+    </div>
+    <p class="sr-only" role="status">Chargement des marque-pages…</p>
+  } @else if (liste.error()) {
+    <div class="trait mt-6 p-6 text-crayon-rouge" role="alert">
+      <p class="font-display text-3xl font-bold">Impossible de charger vos marque-pages</p>
+      <button type="button" class="mt-4 cursor-pointer text-lg vague" (click)="liste.reload()">
+        Réessayer
+      </button>
+    </div>
+  }
+</div>
+
+<!-- Confirmation avant de retirer : <dialog> natif (focus, Échap, fond inerte, sans code) -->
+<dialog
+  #confirmation
+  class="trait m-auto w-[min(28rem,calc(100%-2rem))] bg-papier p-6 text-graphite backdrop:bg-nuit/60 dark:bg-nuit dark:text-craie"
+  aria-labelledby="titre-confirmation"
+>
+  <h2 id="titre-confirmation" class="font-display text-3xl font-bold">Retirer ce marque-page ?</h2>
+  <p class="mt-2 text-lg [overflow-wrap:anywhere]">
+    « {{ aRetirer()?.titre ?? 'Sans titre' }} » ne sera plus dans vos marque-pages. La page, elle,
+    reste dans la bibliothèque.
+  </p>
+  <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end sm:gap-6">
+    <button
+      type="button"
+      class="cursor-pointer text-lg vague hover:text-encre"
+      (click)="confirmation.close()"
+    >
+      Garder
+    </button>
+    <button type="button" class="bouton-crayon text-crayon-rouge" (click)="confirmerRetrait()">
+      Retirer
+    </button>
+  </div>
+</dialog>
