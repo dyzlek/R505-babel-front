@@ -36,7 +36,7 @@ npm start            # http://localhost:4200, recompile à chaque enregistrement
 
 Les pages qui lisent des données ont besoin de l'API Laravel (dépôt du back) lancée sur `http://localhost:8000`. Sans elle, la page de lecture affiche « Le serveur ne répond pas » et un bouton Réessayer.
 
-Pour essayer : `http://localhost:4200/pages/0-w1-s1-v1:1` (la toute première page), ou une adresse collée dans le formulaire de l'accueil.
+Pour essayer : `http://localhost:4200/pages/0-w1-s1-v1:1` (la toute première page), ou une adresse collée dans le formulaire de l'accueil. Pour la recherche : `http://localhost:4200/recherche`, puis une phrase ; la page trouvée s'ouvre avec la phrase surlignée.
 
 ## Lancer les tests
 
@@ -76,7 +76,8 @@ Le générateur (openapi-typescript, version épinglée) passe par `npx` : il de
 
 ## Limites connues
 
-- Pas encore de recherche ni de compte : la lecture, les pages voisines et le hasard existent.
+- Pas encore de compte ni de recherche sur le réseau : la lecture, les pages voisines, le hasard et la recherche locale existent.
+- Le texte cherché voyage dans l'URL de la page trouvée (`?texte=`), pour que le lien se partage : moins de 7 Ko avec l'adresse, sous la limite courante des serveurs (8 Ko).
 - Rendue par le serveur (SSR), une adresse refusée par l'API donne une page de statut HTTP 200 et non 404 : à régler avec le SSR des pages publiques (#11).
 - `environment.ts` (production) pointe encore vers `localhost`.
 
