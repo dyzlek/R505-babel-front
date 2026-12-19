@@ -22,6 +22,33 @@
   </header>
 
   @if (page.hasValue()) {
+    @if (texte(); as cherche) {
+      <!-- V6 : le texte réellement cherché, après conversion par le serveur.
+           w-0 min-w-full : le bloc prend la largeur de la feuille sans l'élargir (sinon un long
+           texte pousserait la colonne w-fit jusqu'au bord de l'écran).
+           [overflow-wrap:anywhere] : un texte sans espace se coupe au lieu de déborder. -->
+      <section class="trait mt-6 w-0 min-w-full p-4 lg:p-6" aria-labelledby="titre-cherche">
+        <h2 id="titre-cherche" class="font-display text-2xl font-bold">Texte cherché</h2>
+        <p class="mt-1 font-page text-sm [overflow-wrap:anywhere]">« {{ cherche }} »</p>
+        <p class="mt-2 text-mine dark:text-gomme" role="status">
+          @switch (positions().length) {
+            @case (0) {
+              Ce texte n'est pas dans cette page.
+            }
+            @case (1) {
+              Trouvé une fois, surligné ci-dessous.
+            }
+            @default {
+              Trouvé {{ positions().length }} fois, surligné ci-dessous.
+            }
+          }
+        </p>
+        <a routerLink="/recherche" class="mt-2 inline-block text-lg vague hover:text-encre"
+          >Chercher un autre texte</a
+        >
+      </section>
+    }
+
     <!-- Le contenu, sur une feuille au trait tremblé. Le texte n'est pas coupé dans le code :
          le navigateur le fait.
          - w-[80ch] : en police à chasse fixe, 1ch = un caractère, donc 80 caractères par ligne
@@ -32,12 +59,14 @@
          - line-break: anywhere : coupe entre n'importe quels caractères, espaces compris.
            Avec break-all, Chrome envoyait une espace tombant en 80e position à la ligne
            suivante, qui n'avait plus que 79 caractères.
-         Marge intérieure réduite jusqu'à lg : sur une tablette, les 80 caractères tiennent. -->
+         Marge intérieure réduite jusqu'à lg : sur une tablette, les 80 caractères tiennent.
+         Le texte est rendu morceau par morceau (V7), sans aucune espace dans le gabarit : dans un
+         <pre>, Angular garde chaque espace écrite, qui s'ajouterait au texte de la page. -->
     <div class="trait mt-6 bg-papier/80 p-4 lg:p-6 dark:bg-nuit/80">
       <pre
         class="w-[80ch] max-w-full font-page text-sm leading-relaxed whitespace-break-spaces [line-break:anywhere]"
         aria-label="Texte de la page"
-        >{{ page.value().texte }}</pre>
+      >@for (m of morceaux(); track $index) {@if (m.surligne) {<mark class="surlignage">{{ m.texte }}</mark>} @else {<ng-container>{{ m.texte }}</ng-container>}}</pre>
     </div>
     <p class="mt-3 text-mine dark:text-gomme">Bibliothèque {{ page.value().bibliotheque }}</p>
 
@@ -51,23 +80,23 @@
           @if (v.page.precedente; as precedente) {
             <a [routerLink]="['/pages', precedente]" rel="prev" class="lien-voisin"
               >← <span class="sm:hidden">Précédente</span
-              ><span class="max-sm:hidden">Page précédente</span></a
+              ><span class="hidden sm:inline">Page précédente</span></a
             >
           } @else {
             <span class="text-gomme dark:text-mine"
               >← <span class="sm:hidden">Début</span
-              ><span class="max-sm:hidden">Première page</span></span
+              ><span class="hidden sm:inline">Première page</span></span
             >
           }
           @if (v.page.suivante; as suivante) {
             <a [routerLink]="['/pages', suivante]" rel="next" class="lien-voisin"
               ><span class="sm:hidden">Suivante</span
-              ><span class="max-sm:hidden">Page suivante</span> →</a
+              ><span class="hidden sm:inline">Page suivante</span> →</a
             >
           } @else {
             <span class="text-gomme dark:text-mine"
               ><span class="sm:hidden">Fin</span
-              ><span class="max-sm:hidden">Dernière page</span> →</span
+              ><span class="hidden sm:inline">Dernière page</span> →</span
             >
           }
         </div>

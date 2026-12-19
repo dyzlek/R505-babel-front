@@ -2,6 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Infos } from '../bibliotheque/infos';
 import { messagesErreur } from '../http/erreurs-api';
+import { decouperPage, localiser } from '../recherche/localiser';
 import { decouperAdresse } from './adresse';
 import { LectureApi } from './lecture-api';
 import { type Niveau, type Voisinage, voisine } from './voisine';
@@ -40,6 +41,10 @@ export class Lecture {
   // Rempli par le routeur à partir du « :adresse » de la route
   readonly adresse = input.required<string>();
 
+  // ?texte= : le texte réellement cherché, posé par la recherche (V6, V7). Absent : rien à
+  // surligner. Un paramètre d'URL absent vaut undefined, d'où la valeur par défaut.
+  readonly texte = input<string | undefined>(undefined);
+
   // Une ressource : la requête part toute seule, et repart si l'adresse change
   protected readonly page = inject(LectureApi).page(this.adresse);
 
@@ -51,6 +56,18 @@ export class Lecture {
 
     return hexagone.length > 24 ? `${hexagone.slice(0, 10)}…${hexagone.slice(-10)}` : hexagone;
   });
+
+  // F4 sur la page que le serveur vient de renvoyer : où le texte commence, et la page
+  // découpée en morceaux surlignés ou non
+  protected readonly positions = computed(() => {
+    const texte = this.texte();
+
+    return texte && this.page.hasValue() ? localiser(texte, this.page.value().texte) : [];
+  });
+
+  protected readonly morceaux = computed(() =>
+    this.page.hasValue() ? decouperPage(this.page.value().texte, this.texte() ?? '') : [],
+  );
 
   protected readonly messages = computed(() => messagesErreur(this.page.error()));
 

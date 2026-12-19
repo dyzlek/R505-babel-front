@@ -126,6 +126,13 @@
   }
 }
 
+/* Le texte trouvé dans une page (V7) : un coup de surligneur jaune, lisible en clair comme
+   en sombre (le texte reste foncé sur le jaune) */
+@utility surlignage {
+  @apply rounded-sm bg-crayon-jaune text-graphite;
+  box-decoration-break: clone;
+}
+
 /* Un lien vers une page voisine : souligné d'une vague, rouge au survol */
 @utility lien-voisin {
   @apply vague hover:text-encre focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-encre focus-visible:outline-dashed;
