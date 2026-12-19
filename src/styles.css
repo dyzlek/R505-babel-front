@@ -117,6 +117,10 @@
    épaissie, donnait une suite de petites dents serrées sous le texte. */
 @utility trait-actif {
   @apply ligne-crayon;
+  /* Pas de vague au survol par-dessus le trait rouge : sinon deux lignes s'empilent.
+     !important parce que hover:vague, une variante, est rangée après les utilitaires simples
+     et gagnerait toujours. C'est voulu : le lien de la page en cours garde un seul trait. */
+  text-decoration-line: none !important;
   &::after {
     bottom: -7px;
     height: 7px;
